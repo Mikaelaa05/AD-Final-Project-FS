@@ -5,14 +5,11 @@
 <br />
 <div align="center">
   <a href="https://https://github.com/Mikaelaa05">
-    <img src="assets/img/Kessoku_Band_Logo_Clear.png" alt="Nyebe" width="130" height="100">
-  </a>
-
-  <h3 align="center">AD-Final-Project</h3>
+  <h3 align="center">AD-Final-Project-FS</h3>
 </div>
 
 <div align="center">
-  A full-stack PHP + PostgreSQL + MongoDB web application with Dockerized development and user authentication. (AD-Final-Project)
+  A full-stack PHP + PostgreSQL + MongoDB web application with Dockerized development and user authentication. (AD-Final-Project-FS)
 </div>
 
 <br/>
@@ -23,27 +20,6 @@
 
 <details>
   <summary>Table of Contents</summary>
-  <ol>
-    <li>
-      <a href="#overview">Overview</a>
-      <ol>
-        <li>
-          <a href="#key-components">Key Components</a>
-        </li>
-        <li>
-          <a href="#technology">Technology</a>
-        </li>
-        <li>
-          <a href="#quick-start">Quick Start</a>
-        </li>
-      </ol>
-    </li>
-    <li>
-      <a href="#rule,-practices-and-principles">Rules, Practices and Principles</a>
-    </li>
-    <li>
-      <a href="#resources">Resources</a>
-    </li>
   </ol>
 </details>
 
@@ -51,7 +27,7 @@
 
 ## Overview
 
-AD-Final-Project is a modern PHP web application template for rapid development with Docker, PostgreSQL, and MongoDB. It features a modular structure, user authentication (login, signup, logout), and a ready-to-use database seeding/migration system. The project is designed for portability—anyone can clone, set up, and run it on their own machine with minimal configuration.
+AD-Final-Project-FS is a modern PHP web application template for rapid development with Docker, PostgreSQL, and MongoDB. It features a modular structure, user authentication (login, signup, logout), and a ready-to-use database seeding/migration system. The project is designed for portability—anyone can clone, set up, and run it on their own machine with minimal configuration.
 
 **Key Features:**
 - User registration, login, and logout with secure password hashing
@@ -95,127 +71,6 @@ AD-Final-Project is a modern PHP web application template for rapid development 
 
 #### Deployment
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
-
----
-
-#### Tooling & Extensions
-![Composer](https://img.shields.io/badge/Composer-885630?style=for-the-badge&logo=composer&logoColor=white)
-![vlucas/phpdotenv](https://img.shields.io/badge/phpdotenv-5.6.2-blue?logo=php)
-![VS Code](https://img.shields.io/badge/VS%20Code-007ACC?style=for-the-badge&logo=visual-studio-code&logoColor=white)
-![DBMC/DBCode](https://img.shields.io/badge/DBMC%20(DBCode)-blue?style=for-the-badge)
-
----
-
-## Quick Start
-
-### 1. Clone the repository
-```sh
-git clone https://github.com/Mikaelaa05/AD-Final-Project.git
-cd AD-Final-Project
-```
-
-### 2. Copy the environment file
-```sh
-cp .env.example .env
-# Or create .env manually using the provided keys
-```
-
-### 3. Install Composer dependencies
-```sh
-composer install
-```
-
-### 4. Start Docker containers
-```sh
-docker compose up
-```
-
-### 5. Run database migrations and seeders
-```sh
-composer postgresql:migrate
-composer postgresql:seed
-```
-
-### 6. Access the app
-- Visit [http://localhost:9000](http://localhost:9000) in your browser.
-
-### 7. Default users
-- See `staticData/dummies/users.staticData.php` for seeded users.
-- Or register a new user via the Sign Up page.
-
----
-
-## Rules, Practices and Principles
-
-1. Always use `AD-` in the front of the Title of the Project for the Subject followed by your custom naming.
-2. Do not rename `.php` files if they are pages; always use `index.php` as the filename.
-3. Add `.component` to the `.php` files if they are components code; example: `footer.component.php`.
-4. Add `.util` to the `.php` files if they are utility codes; example: `account.util.php`.
-5. Place Files in their respective folders.
-6. Different file naming Cases
-   | Naming Case | Type of code         | Example                           |
-   | ----------- | -------------------- | --------------------------------- |
-   | Pascal      | Utility              | Account.util.php                  |
-   | Camel       | Components and Pages | index.php or footer.component.php |
-8. Renaming of Pages folder names are a must, and relates to what it is doing or data it holding.
-9. Use proper label in your github commits: `feat`, `fix`, `refactor` and `docs`
-10. File Structure to follow below.
-
-```
-AD-ProjectName
-└─ assets
-|   └─ css
-|   |   └─ name.css
-|   └─ img
-|   |   └─ name.jpeg/.jpg/.webp/.png
-|   └─ js
-|       └─ name.js
-└─ components
-|   └─ name.component.php
-|   └─ templates
-|      └─ name.component.php
-└─ handlers
-|   └─ name.handler.php
-└─ layout
-|   └─ name.layout.php
-└─ pages
-|  └─ pageName
-|     └─ assets
-|     |  └─ css
-|     |  |  └─ name.css
-|     |  └─ img
-|     |  |  └─ name.jpeg/.jpg/.webp/.png
-|     |  └─ js
-|     |     └─ name.js
-|     └─ index.php
-└─ staticData
-|  └─ name.staticdata.php
-└─ utils
-|   └─ name.utils.php
-└─ vendor
-└─ .gitignore
-└─ bootstrap.php
-└─ composer.json
-└─ composer.lock
-└─ index.php
-└─ readme.md
-└─ router.php
-```
-> The following should be renamed: name.css, name.js, name.jpeg/.jpg/.webp/.png, name.component.php (but not the part of the `component.php`), Name.utils.php (but not the part of the `utils.php`)
-
----
-
-## Resources
-
-| Title                   | Purpose                                                               | Link                                                                       |
-| ----------------------- | --------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| GitHub Copilot          | In-IDE code suggestions and boilerplate generation.                   | [https://github.com/features/copilot](https://github.com/features/copilot) |
-| Docker Documentation    | Reference for Docker and Compose setup.                               | [https://docs.docker.com/](https://docs.docker.com/)                       |
-| PHP Official Docs       | Reference for PHP language and extensions.                            | [https://www.php.net/manual/en/](https://www.php.net/manual/en/)           |
-| PostgreSQL Docs         | Reference for PostgreSQL database.                                    | [https://www.postgresql.org/docs/](https://www.postgresql.org/docs/)       |
-| MongoDB Docs            | Reference for MongoDB database.                                       | [https://www.mongodb.com/docs/](https://www.mongodb.com/docs/)             |
-| DBMC/DBCode Extension   | Manage and browse your DB from VS Code.                               | [https://marketplace.visualstudio.com/items?itemName=cweijan.dbclient](https://marketplace.visualstudio.com/items?itemName=cweijan.dbclient) |
-| System Documentation    | Internal docs from PHP, MongoDB, and PostgreSQL used in development.  | — (see `/docs` folder in repo)                                             |
 
 ---
 
