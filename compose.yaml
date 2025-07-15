@@ -1,0 +1,49 @@
+services:
+  adfinalprojectfs:
+    build:
+      context: .
+    container_name: adfinalprojectfs-service
+    ports:
+      - "9000:80"
+    develop:
+      watch:
+        - path: .
+          target: /var/www/html
+          action: sync
+        - path: ./composer.json
+          action: rebuild
+        - path: ./composer.lock
+          action: rebuild
+    depends_on:
+      - mongodbfs
+
+  mongodbfs:
+    image: mongo:latest
+    container_name: adfinalprojectfs-mongodb
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: rootPassword
+      MONGO_INITDB_DATABASE: ad_final_project_fs_db
+    ports:
+      - "27112:27017"  # Changed host port from 27111 to 27112
+    volumes:
+      - adfinalprojectfs-mongodb:/data/db/mongodb
+
+  postgresqlfs:
+    image: postgres:15
+    container_name: adfinalprojectfs-postgresql
+    restart: always
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: ad_final_project_fs_db
+    ports:
+      - "5112:5432"
+    volumes:
+      - adfinalprojectfs-postgresql:/data/db/postgresql
+
+volumes:
+  adfinalprojectfs-mongodb:
+    driver: local
+  adfinalprojectfs-postgresql:
+    driver: local
