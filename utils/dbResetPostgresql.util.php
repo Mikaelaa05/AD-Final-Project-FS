@@ -22,6 +22,8 @@ $models = [
     'database/projects.model.sql',
     'database/project_users.model.sql',
     'database/tasks.model.sql',
+    'database/products.model.sql',   // <-- Add this
+    'database/orders.model.sql',     // <-- And this
 ];
 
 foreach ($models as $model) {
@@ -39,7 +41,7 @@ foreach ($models as $model) {
 
 // 2. Truncate tables (clean all data, restart identity)
 echo "Truncating tables…\n";
-foreach (['project_users', 'tasks', 'projects', 'users'] as $table) {
+foreach (['project_users', 'tasks', 'projects', 'users', 'products'] as $table) {
     try {
         $pdo->exec("TRUNCATE TABLE {$table} RESTART IDENTITY CASCADE;");
     } catch (PDOException $e) {
