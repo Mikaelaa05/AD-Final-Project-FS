@@ -4,7 +4,8 @@
 
 <br />
 <div align="center">
-  <a href="https://https://github.com/Mikaelaa05">
+  <img src="assets/img/Kessoku_Band_Logo_Clear.png" alt="Nyebe" width="130" height="100">
+  
   <h3 align="center">AD-Final-Project-FS</h3>
 </div>
 
