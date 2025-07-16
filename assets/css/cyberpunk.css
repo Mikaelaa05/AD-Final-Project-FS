@@ -70,7 +70,7 @@ input, select, textarea {
 /* Only for product cards inside the grid */
 .products-grid .card,
 .shop-grid .card {
-    margin-bottom: 15rem;
+    margin-bottom: .5rem;
 }
 
 /* Add space below product images in product/shop cards */
