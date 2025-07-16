@@ -38,6 +38,8 @@ $models = [
     'database/projects.model.sql',
     'database/project_users.model.sql',
     'database/tasks.model.sql',
+    'database/products.model.sql',   // <-- Add this
+    'database/orders.model.sql',     // <-- And this
 ];
 
 foreach ($models as $model) {
@@ -133,6 +135,27 @@ foreach ($projectUsers as $pu) {
     $stmt->execute([
         ':project_id' => $projectIds[0] ?? null,
         ':user_id' => $userIds[0] ?? null,
+    ]);
+}
+
+// 7. Seed products table
+$products = require DUMMIES_PATH . '/products.staticData.php';
+echo "Seeding products…\n";
+$stmt = $pdo->prepare("
+    INSERT INTO products (id, name, type, description, price, stock, is_listed, image)
+    VALUES (:id, :name, :type, :description, :price, :stock, :is_listed, :image)
+");
+foreach ($products as $p) {
+    $uuid = generate_uuid();
+    $stmt->execute([
+        ':id' => $uuid,
+        ':name' => $p['name'],
+        ':type' => $p['type'],
+        ':description' => $p['description'],
+        ':price' => $p['price'],
+        ':stock' => $p['stock'],
+        ':is_listed' => $p['is_listed'],
+        ':image' => $p['image'],
     ]);
 }
 
