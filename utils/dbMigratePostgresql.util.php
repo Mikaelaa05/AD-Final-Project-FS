@@ -27,6 +27,8 @@ $models = [
     'database/projects.model.sql',
     'database/project_users.model.sql',
     'database/tasks.model.sql',
+    'database/products.model.sql',   // <-- Add this
+    'database/orders.model.sql',     // <-- And this
 ];
 
 foreach ($models as $model) {
