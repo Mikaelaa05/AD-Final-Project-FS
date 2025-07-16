@@ -16,11 +16,13 @@ include BASE_PATH . '/components/navbar.component.php';
     </head>
 
     <body>
-        <section class="card">
-            <h2>Admin Dashboard</h2>
-            <p>Welcome, Admin! Here you can manage products, restock, and unlist items.</p>
-            <!-- Add admin controls here -->
-        </section>
+        <main>
+            <section class="card">
+                <h2>Admin Dashboard</h2>
+                <p>Welcome, Admin! Here you can manage products, restock, and unlist items.</p>
+                <!-- Add admin controls here -->
+            </section>
+        </main>
         <?php include BASE_PATH . '/components/footer.component.php'; ?>
     </body>
 
