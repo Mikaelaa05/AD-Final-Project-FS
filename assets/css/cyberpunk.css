@@ -1,0 +1,103 @@
+body {
+    background: #0f111a;
+    color: #e0e0e0;
+    font-family: 'Orbitron', 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+header, footer {
+    background: linear-gradient(90deg, #2e00ff 0%, #0fffc3 100%);
+    color: #fff;
+    padding: 1rem 2rem;
+    box-shadow: 0 0 20px #2e00ff, 0 0 40px #0fffc3;
+}
+nav a {
+    color: #0fffc3;
+    text-decoration: none;
+    margin: 0 1rem;
+    font-weight: bold;
+    transition: color 0.2s;
+}
+nav a:hover {
+    color: #ff00ea;
+    text-shadow: 0 0 8px #ff00ea;
+}
+.button, button {
+    background: #0fffc3;
+    color: #0f111a;
+    border: none;
+    border-radius: 4px;
+    padding: 0.5rem 1.5rem;
+    font-size: 1rem;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: 0 0 8px #0fffc3;
+    transition: background 0.2s, color 0.2s;
+}
+.button:hover, button:hover {
+    background: #ff00ea;
+    color: #fff;
+    box-shadow: 0 0 16px #ff00ea;
+}
+.card {
+    background: #181b2a;
+    border: 1px solid #0fffc3;
+    border-radius: 8px;
+    box-shadow: 0 0 16px #0fffc333;
+    padding: 1.5rem;
+    margin: 1rem 0;
+}
+input, select, textarea {
+    background: #23263a;
+    color: #fff;
+    border: 1px solid #0fffc3;
+    border-radius: 4px;
+    padding: 0.5rem;
+    margin-bottom: 1rem;
+    width: 100%;
+}
+
+/* Add vertical space between product rows */
+.card {
+    background: #181b2a;
+    border: 1px solid #0fffc3;
+    border-radius: 8px;
+    box-shadow: 0 0 16px #0fffc333;
+    padding: 1.5rem;
+    margin: 1rem 0;
+}
+
+/* Only for product cards inside the grid */
+.products-grid .card,
+.shop-grid .card {
+    margin-bottom: 15rem;
+}
+
+/* Add space below product images in product/shop cards */
+.products-grid .card img,
+.shop-grid .card img {
+    margin-bottom: 1.5rem;
+}
+
+/* Sticky footer fix */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1 0 auto;
+    padding-bottom: 5rem; /* Prevents content from being hidden under the footer */
+}
+
+footer {
+    flex-shrink: 0;
+    width: 100%;
+}
