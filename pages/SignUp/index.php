@@ -50,25 +50,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     <head>
         <title>Register</title>
+        <link rel="stylesheet" href="/assets/css/cyberpunk.css">
     </head>
 
     <body>
-        <h2>Sign Up</h2>
-        <form method="POST">
-            <input name="username" placeholder="Username" required>
-            <input name="first_name" placeholder="First Name" required>
-            <input name="last_name" placeholder="Last Name" required>
-            <input name="password" type="password" placeholder="Password" required>
-            <input name="role" placeholder="Role (optional, default: user)">
-            <button type="submit">Register</button>
-        </form>
-        <?php
-        if (isset($error))
-            echo "<p style='color:red;'>$error</p>";
-        if (isset($success))
-            echo "<p style='color:green;'>$success</p>";
-        ?>
-        <a href="/pages/Login/index.php">Back to Login</a>
+        <?php include BASE_PATH . '/components/navbar.component.php'; ?>
+        <main>
+            <section class="card" style="max-width:400px;margin:2rem auto;">
+                <h2>Sign Up</h2>
+                <form method="POST">
+                    <input name="username" placeholder="Username" required>
+                    <input name="first_name" placeholder="First Name" required>
+                    <input name="last_name" placeholder="Last Name" required>
+                    <input name="password" type="password" placeholder="Password" required>
+                    <input name="role" placeholder="Role (optional, default: user)">
+                    <button type="submit" class="button">Register</button>
+                </form>
+                <?php
+                if (isset($error))
+                    echo "<p style='color:#ff00ea;'>$error</p>";
+                if (isset($success))
+                    echo "<p style='color:#0fffc3;'>$success</p>";
+                ?>
+
+                <br><a href="/pages/Login/index.php">Back to Login</a>
+            </section>
+        </main>
+        <?php include BASE_PATH . '/components/footer.component.php'; ?>
     </body>
 
 </html>
