@@ -111,7 +111,7 @@ include BASE_PATH . '/components/navbar.component.php';
             <section>
                 <h2 style="text-align:center;">Shop</h2>
                 <?php if (isset($message)): ?>
-                    <p style="color:#0fffc3;"><?= htmlspecialchars($message) ?></p>
+                    <p style="color:#0fffc3; text-align:center;"><?= htmlspecialchars($message) ?></p>
                 <?php endif; ?>
                 <div class="shop-grid" style="display:flex; flex-wrap:wrap; gap:2rem;">
                     <?php foreach ($products as $product): ?>
