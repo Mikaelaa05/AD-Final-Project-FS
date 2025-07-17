@@ -46,7 +46,9 @@ try {
 
     $products = getAllProducts($pdo, true);
 } catch (Throwable $e) {
-    echo "<pre style='color:#ff00ea;background:#181b2a;padding:1rem;'>Error: " . htmlspecialchars($e->getMessage()) . "</pre>";
+    // echo "<pre style='color:#ff00ea;background:#181b2a;padding:1rem;'>Error: " . htmlspecialchars($e->getMessage()) . "</pre>";
+    echo "<pre style='color:#ff00ea;background:#181b2a;padding:1rem;'>An error occurred. Please try again later.</pre>";
+    // Optionally log $e->getMessage() to a file for admins
     exit;
 }
 
