@@ -83,6 +83,9 @@ COPY --from=deps app/vendor/ /var/www/html/vendor
 # Copy the app files from the app directory.
 COPY . /var/www/html
 
+# Make the img folder writable by www-data (the web server user)
+RUN mkdir -p /var/www/html/assets/img && chown -R www-data:www-data /var/www/html/assets/img && chmod -R 775 /var/www/html/assets/img
+
 # Switch to a non-privileged user (defined in the base image) that the app will run under.
 # See https://docs.docker.com/go/dockerfile-user-best-practices/
 USER www-data
