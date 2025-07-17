@@ -17,15 +17,12 @@ $pdo = new PDO($dsn, $username, $password, [
 ]);
 
 echo "Dropping old tables…\n";
-foreach (['project_users', 'tasks', 'projects', 'users', 'products', 'orders'] as $table) { // <-- Add 'orders'
+foreach (['users', 'products', 'orders'] as $table) { // <-- Add 'orders'
     $pdo->exec("DROP TABLE IF EXISTS {$table} CASCADE;");
 }
 
 $models = [
     'database/users.model.sql',
-    'database/projects.model.sql',
-    'database/project_users.model.sql',
-    'database/tasks.model.sql',
     'database/products.model.sql',   // <-- Add this
     'database/orders.model.sql',     // <-- And this
 ];
