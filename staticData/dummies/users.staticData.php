@@ -13,5 +13,12 @@ return [
         'last_name' => 'Doe',
         'password' => 'securePass5678',
         'role' => 'developer'
+    ],
+    [
+        'username' => 'admin',
+        'first_name' => 'Admin',
+        'last_name' => 'User',
+        'password' => 'admin123', // You can change this
+        'role' => 'admin'
     ]
 ];
