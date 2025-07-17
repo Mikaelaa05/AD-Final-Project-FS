@@ -1,0 +1,2 @@
+# Deny all access from the web
+Deny from all
