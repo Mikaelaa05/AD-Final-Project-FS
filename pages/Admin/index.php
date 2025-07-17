@@ -74,17 +74,43 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $desc = $_POST['description'];
             $price = floatval($_POST['price']);
             $stock = intval($_POST['stock']);
-            $image = $_POST['image'];
-            $stmt = $pdo->prepare("INSERT INTO products (name, type, description, price, stock, is_listed, image) VALUES (:name, :type, :desc, :price, :stock, true, :image)");
-            $stmt->execute([
-                ':name' => $name,
-                ':type' => $type,
-                ':desc' => $desc,
-                ':price' => $price,
-                ':stock' => $stock,
-                ':image' => $image
-            ]);
-            $message = "Product added!";
+
+            // Handle image upload or URL
+            $image = '';
+            if (!empty($_FILES['image_file']['name'])) {
+                $targetDir = BASE_PATH . '/assets/img/';
+                $fileName = uniqid('product_', true) . '_' . basename($_FILES['image_file']['name']);
+                $targetFile = $targetDir . $fileName;
+                $imageFileType = strtolower(pathinfo($targetFile, PATHINFO_EXTENSION));
+                $allowedTypes = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
+
+                if (in_array($imageFileType, $allowedTypes) && $_FILES['image_file']['size'] <= 2 * 1024 * 1024) {
+                    if (move_uploaded_file($_FILES['image_file']['tmp_name'], $targetFile)) {
+                        $image = '/assets/img/' . $fileName;
+                    } else {
+                        $error = "Image upload failed (Max 2 mb).";
+                    }
+                } else {
+                    $error = "Invalid image file (must be jpg, png, gif, webp).";
+                }
+            } elseif (!empty($_POST['image_url'])) {
+                $image = $_POST['image_url'];
+            } else {
+                $image = '/assets/img/default.png'; // fallback image
+            }
+
+            if (empty($error)) {
+                $stmt = $pdo->prepare("INSERT INTO products (name, type, description, price, stock, is_listed, image) VALUES (:name, :type, :desc, :price, :stock, true, :image)");
+                $stmt->execute([
+                    ':name' => $name,
+                    ':type' => $type,
+                    ':desc' => $desc,
+                    ':price' => $price,
+                    ':stock' => $stock,
+                    ':image' => $image
+                ]);
+                $message = "Product added!";
+            }
         }
         // Mark as sold out
         if (isset($_POST['sold_out'])) {
@@ -187,13 +213,14 @@ include BASE_PATH . '/components/navbar.component.php';
                 </table>
 
                 <h3>Add New Product</h3>
-                <form method="post" style="margin-bottom:2rem;">
+                <form method="post" enctype="multipart/form-data" style="margin-bottom:2rem;">
                     <input name="name" placeholder="Name" required>
                     <input name="type" placeholder="Type (energy/augmentation)" required>
                     <input name="description" placeholder="Description" required>
                     <input name="price" type="number" step="0.01" placeholder="Price" required>
                     <input name="stock" type="number" min="0" placeholder="Stock" required>
-                    <input name="image" placeholder="Image URL" required>
+                    <input name="image_url" placeholder="Image URL (optional)">
+                    <input name="image_file" type="file" accept="image/*">
                     <button name="add_product" class="button" type="submit">Add Product</button>
                 </form>
 
