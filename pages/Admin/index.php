@@ -98,6 +98,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $pdo->prepare("UPDATE products SET is_listed = false WHERE id = :id")->execute([':id' => $id]);
             $message = "Product unlisted!";
         }
+        // Relist product
+        if (isset($_POST['relist_product'])) {
+            $id = $_POST['product_id'];
+            $pdo->prepare("UPDATE products SET is_listed = true WHERE id = :id")->execute([':id' => $id]);
+            $message = "Product relisted!";
+        }
         // Delete user
         if (isset($_POST['delete_user'])) {
             $uid = $_POST['user_id'];
@@ -167,7 +173,11 @@ include BASE_PATH . '/components/navbar.component.php';
                                     <button name="add_stock" class="button" type="submit">Add Stock</button>
                                     <button name="deduct_stock" class="button" type="submit">Deduct Stock</button>
                                     <button name="sold_out" class="button" type="submit">Sold Out</button>
-                                    <button name="unlist_product" class="button" type="submit">Unlist</button>
+                                    <?php if ($p['is_listed']): ?>
+                                        <button name="unlist_product" class="button" type="submit">Unlist</button>
+                                    <?php else: ?>
+                                        <button name="relist_product" class="button" type="submit">Relist</button>
+                                    <?php endif; ?>
                                     <button name="remove_product" class="button" type="submit"
                                         onclick="return confirm('Remove product?')">Remove</button>
                                 </form>
