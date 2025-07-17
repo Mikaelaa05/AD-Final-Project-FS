@@ -22,6 +22,50 @@ try {
     exit;
 }
 
+// --- Cart logic ---
+if (!isset($_SESSION['cart'])) {
+    $_SESSION['cart'] = [];
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['product_id'], $_POST['quantity'])) {
+    $productId = $_POST['product_id'];
+    $quantity = max(1, intval($_POST['quantity']));
+
+    // Find product by ID
+    $product = null;
+    foreach ($products as $p) {
+        if ($p['id'] == $productId) {
+            $product = $p;
+            break;
+        }
+    }
+
+    if ($product && $quantity <= $product['stock']) {
+        // Check if already in cart
+        $found = false;
+        foreach ($_SESSION['cart'] as &$item) {
+            if ($item['id'] == $productId) {
+                $item['quantity'] += $quantity;
+                $found = true;
+                break;
+            }
+        }
+        unset($item);
+        if (!$found) {
+            $_SESSION['cart'][] = [
+                'id' => $product['id'],
+                'name' => $product['name'],
+                'price' => $product['price'],
+                'quantity' => $quantity,
+                'image' => $product['image'] // <-- Add image to cart item!
+            ];
+        }
+        $message = "Added to cart!";
+    } else {
+        $message = "Invalid product or quantity.";
+    }
+}
+
 include BASE_PATH . '/components/navbar.component.php';
 ?>
 <!DOCTYPE html>
@@ -36,6 +80,9 @@ include BASE_PATH . '/components/navbar.component.php';
         <main>
             <section>
                 <h2>Shop</h2>
+                <?php if (isset($message)): ?>
+                    <p style="color:#0fffc3;"><?= htmlspecialchars($message) ?></p>
+                <?php endif; ?>
                 <div class="shop-grid" style="display:flex; flex-wrap:wrap; gap:2rem;">
                     <?php foreach ($products as $product): ?>
                         <div class="card" style="width:300px;">
@@ -52,6 +99,9 @@ include BASE_PATH . '/components/navbar.component.php';
                             </form>
                         </div>
                     <?php endforeach; ?>
+                </div>
+                <div style="margin-top:2rem;text-align:center;">
+                    <a class="button" href="/pages/Checkout/index.php">Go to Checkout</a>
                 </div>
             </section>
         </main>
