@@ -1,0 +1,78 @@
+/* Admin Dashboard Table Alignment Fix */
+.admin-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.admin-table th,
+.admin-table td {
+    text-align: left !important;
+    padding: 0.5rem 0.5rem !important;
+    vertical-align: middle;
+    white-space: nowrap;
+    font-size: 1rem;
+}
+
+.admin-table th {
+    font-weight: bold;
+}
+
+.admin-table tr {
+    border-bottom: 1px solid #23263a;
+}
+
+.admin-table td:last-child,
+.admin-table th:last-child {
+    min-width: 180px;
+}
+
+.admin-table form {
+    margin: 0;
+    padding: 0;
+}
+
+.admin-dashboard {
+    display: flex;
+    flex-direction: column;
+    flex: 1 0 auto;
+    width: 100%;
+}
+
+/* Add this to the bottom of admin.css to fix footer scroll on Admin page */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.admin-dashboard {
+    flex: 1 0 auto;
+    display: block;
+    min-height: 0;
+    padding-bottom: 0rem;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+footer {
+    flex-shrink: 0;
+    width: 100%;
+    max-width: 100vw;
+    box-sizing: border-box;
+    overflow-x: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 3.5rem;
+    margin-top: auto;
+}
