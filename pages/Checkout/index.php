@@ -128,7 +128,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } catch (Throwable $e) {
             if ($pdo && $pdo->inTransaction())
                 $pdo->rollBack();
-            $errors[] = "Order could not be saved: " . htmlspecialchars($e->getMessage());
+            // Hide error details from users
+            $errors[] = "Order could not be saved. Please try again later.";
+            // Optionally log $e->getMessage() to a file for admins
         }
     }
 }
