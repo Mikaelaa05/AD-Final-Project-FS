@@ -57,7 +57,7 @@ foreach ($models as $model) {
 
 // 2. Truncate tables (clean all data, restart identity)
 echo "Truncating tables…\n";
-foreach (['project_users', 'tasks', 'projects', 'users'] as $table) {
+foreach (['project_users', 'tasks', 'projects', 'users', 'orders'] as $table) { // <-- Add 'orders'
     try {
         $pdo->exec("TRUNCATE TABLE {$table} RESTART IDENTITY CASCADE;");
     } catch (PDOException $e) {
@@ -158,5 +158,8 @@ foreach ($products as $p) {
         ':image' => $p['image'],
     ]);
 }
+
+// 8. Seed orders table (no dummy data, just ensure table exists and is empty)
+echo "Orders table seeded (no dummy orders added).\n";
 
 echo "✅ PostgreSQL seeding complete!\n";
