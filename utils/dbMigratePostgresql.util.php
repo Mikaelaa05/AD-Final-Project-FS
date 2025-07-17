@@ -17,8 +17,7 @@ $pdo = new PDO($dsn, $username, $password, [
 ]);
 
 echo "Dropping old tables…\n";
-foreach (['project_users', 'tasks', 'projects', 'users'] as $table) {
-    // Use IF EXISTS so it won’t error if the table is already gone
+foreach (['project_users', 'tasks', 'projects', 'users', 'products', 'orders'] as $table) { // <-- Add 'orders'
     $pdo->exec("DROP TABLE IF EXISTS {$table} CASCADE;");
 }
 
