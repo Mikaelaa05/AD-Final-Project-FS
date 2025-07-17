@@ -9,6 +9,7 @@ include BASE_PATH . '/components/navbar.component.php';
     <head>
         <title>About | SINthesize Corp.</title>
         <link rel="stylesheet" href="/assets/css/cyberpunk.css">
+        <link rel="stylesheet" href="/pages/About/assets/css/about.css">
     </head>
 
     <body>
