@@ -39,7 +39,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif (empty($cart)) {
         $errors[] = "Your cart is empty.";
     } else {
-        // Save the order to the database
         try {
             $host = $typeConfig['pgHost'];
             $port = $typeConfig['pgPort'];
@@ -53,7 +52,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             $userId = $_SESSION['user']['id'] ?? null;
 
-            $stmt = $pdo->prepare("
+            $pdo->beginTransaction();
+
+            $stmtOrder = $pdo->prepare("
                 INSERT INTO orders (
                     user_id, product_id, quantity, order_time,
                     name, address, city, zip, phone
@@ -63,8 +64,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 )
             ");
 
+            $stmtStock = $pdo->prepare("
+                UPDATE products
+                SET stock = stock - :quantity
+                WHERE id = :product_id AND stock >= :quantity
+            ");
+
             foreach ($cart as $item) {
-                $stmt->execute([
+                // Deduct stock first, only if enough stock
+                $stmtStock->execute([
+                    ':product_id' => $item['id'],
+                    ':quantity' => $item['quantity']
+                ]);
+                if ($stmtStock->rowCount() === 0) {
+                    throw new Exception("Not enough stock for {$item['name']}.");
+                }
+
+                // Record order
+                $stmtOrder->execute([
                     ':user_id' => $userId,
                     ':product_id' => $item['id'],
                     ':quantity' => $item['quantity'],
@@ -75,9 +92,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     ':phone' => $phone
                 ]);
             }
+
+            $pdo->commit();
             $_SESSION['cart'] = [];
             $success = "Order placed! Thank you for shopping with us.";
         } catch (Throwable $e) {
+            if ($pdo && $pdo->inTransaction())
+                $pdo->rollBack();
             $errors[] = "Order could not be saved: " . htmlspecialchars($e->getMessage());
         }
     }
