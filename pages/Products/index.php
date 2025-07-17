@@ -35,7 +35,7 @@ include BASE_PATH . '/components/navbar.component.php';
     <body>
         <main>
             <section>
-                <h2>Our Products</h2>
+                <h2 style="text-align:center;">Our Products</h2>
                 <div class="products-grid" style="display:flex; flex-wrap:wrap; gap:2rem;">
                     <?php foreach ($products as $product): ?>
                         <div class="card" style="width:300px;">
@@ -45,7 +45,12 @@ include BASE_PATH . '/components/navbar.component.php';
                             <p><?= htmlspecialchars($product['description']) ?></p>
                             <p><strong>₱<?= number_format($product['price'], 2) ?></strong></p>
                             <p>Stock: <?= $product['stock'] ?></p>
-                            <a class="button" href="/pages/Shop/index.php?add=<?= $product['id'] ?>">Buy</a>
+                            <?php if (isset($_SESSION['user'])): ?>
+                                <a class="button" href="/pages/Shop/index.php?add=<?= $product['id'] ?>">Buy</a>
+                            <?php else: ?>
+                                <a class="button" href="/pages/Login/index.php"
+                                    onclick="alert('Please login or create an account to buy products.'); return false;">Buy</a>
+                            <?php endif; ?>
                         </div>
                     <?php endforeach; ?>
                 </div>
