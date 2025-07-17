@@ -221,7 +221,7 @@ include BASE_PATH . '/components/navbar.component.php';
                     <?php endforeach; ?>
                 </table>
 
-                <h3>Users</h3>
+                <h3>Customer Accounts</h3>
                 <table class="admin-table">
                     <tr>
                         <th>Username</th>
