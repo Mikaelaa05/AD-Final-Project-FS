@@ -1,7 +1,36 @@
 <?php
 require_once __DIR__ . '/../../bootstrap.php';
-require_once BASE_PATH . '/utils/envSetter.util.php'; // <-- Add this line
+require_once BASE_PATH . '/utils/envSetter.util.php';
 session_start();
+
+// --- Restrict access if not logged in ---
+if (!isset($_SESSION['user'])) {
+    include BASE_PATH . '/components/navbar.component.php';
+    ?>
+    <!DOCTYPE html>
+    <html>
+
+        <head>
+            <title>Checkout | SINthesize Corp.</title>
+            <link rel="stylesheet" href="/assets/css/cyberpunk.css">
+            <link rel="stylesheet" href="/pages/Checkout/assets/css/checkout.css">
+        </head>
+
+        <body>
+            <main>
+                <section class="card" style="max-width:500px;margin:2rem auto;text-align:center;">
+                    <h2>Access Denied</h2>
+                    <p>You must <a href="/pages/Login/index.php">login</a> or <a href="/pages/SignUp/index.php">create an
+                            account</a> to access Checkout.</p>
+                </section>
+            </main>
+            <?php include BASE_PATH . '/components/footer.component.php'; ?>
+        </body>
+
+    </html>
+    <?php
+    exit;
+}
 
 // Load cart items from session
 $cart = $_SESSION['cart'] ?? [];
