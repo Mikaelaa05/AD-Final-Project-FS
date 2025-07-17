@@ -1,0 +1,5 @@
+main {
+    margin: 2rem auto 0 auto !important; /* Only top margin, not vertical centering */
+    max-width: 900px;
+    width: 100%;
+}
