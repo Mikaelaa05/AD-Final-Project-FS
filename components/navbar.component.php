@@ -7,6 +7,7 @@
         <a href="/pages/About/index.php">About</a>
         <a href="/pages/Products/index.php">Products</a>
         <a href="/pages/Shop/index.php">Shop</a>
+        <a href="/pages/Checkout/index.php">Checkout</a>
         <a href="/pages/Contact/index.php">Contact</a>
         <?php if (isset($_SESSION['user'])): ?>
             <a href="/handlers/logout.handler.php">Logout</a>
