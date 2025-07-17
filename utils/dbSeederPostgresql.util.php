@@ -35,9 +35,6 @@ $pdo = new PDO($dsn, $username, $password, [
 // 1. Apply schema for each table (create tables if not exist)
 $models = [
     'database/users.model.sql',
-    'database/projects.model.sql',
-    'database/project_users.model.sql',
-    'database/tasks.model.sql',
     'database/products.model.sql',   // <-- Add this
     'database/orders.model.sql',     // <-- And this
 ];
@@ -57,7 +54,7 @@ foreach ($models as $model) {
 
 // 2. Truncate tables (clean all data, restart identity)
 echo "Truncating tables…\n";
-foreach (['project_users', 'tasks', 'projects', 'users', 'orders'] as $table) { // <-- Add 'orders'
+foreach (['users', 'products', 'orders'] as $table) { // <-- Add 'orders'
     try {
         $pdo->exec("TRUNCATE TABLE {$table} RESTART IDENTITY CASCADE;");
     } catch (PDOException $e) {
@@ -86,59 +83,7 @@ foreach ($users as $u) {
     $userIds[] = $uuid;
 }
 
-// 4. Seed projects table
-$projects = require DUMMIES_PATH . '/projects.staticData.php';
-echo "Seeding projects…\n";
-$stmt = $pdo->prepare("
-    INSERT INTO projects (id, name, description)
-    VALUES (:id, :name, :desc)
-");
-$projectIds = [];
-foreach ($projects as $p) {
-    $uuid = generate_uuid();
-    $stmt->execute([
-        ':id' => $uuid,
-        ':name' => $p['name'],
-        ':desc' => $p['description'],
-    ]);
-    $projectIds[] = $uuid;
-}
-
-// 5. Seed tasks table
-$tasks = require DUMMIES_PATH . '/tasks.staticData.php';
-echo "Seeding tasks…\n";
-$stmt = $pdo->prepare("
-    INSERT INTO tasks (id, project_id, assigned_to, title, description, status, due_date)
-    VALUES (:id, :project_id, :assigned_to, :title, :desc, :status, :due_date)
-");
-foreach ($tasks as $t) {
-    $uuid = generate_uuid();
-    $stmt->execute([
-        ':id' => $uuid,
-        ':project_id' => $projectIds[0] ?? null,
-        ':assigned_to' => $userIds[0] ?? null,
-        ':title' => $t['title'],
-        ':desc' => $t['description'],
-        ':status' => $t['status'],
-        ':due_date' => $t['due_date'],
-    ]);
-}
-
-// 6. Seed project_users table
-$projectUsers = require DUMMIES_PATH . '/project_users.staticData.php';
-echo "Seeding project_users…\n";
-$stmt = $pdo->prepare("
-    INSERT INTO project_users (project_id, user_id)
-    VALUES (:project_id, :user_id)
-");
-foreach ($projectUsers as $pu) {
-    $stmt->execute([
-        ':project_id' => $projectIds[0] ?? null,
-        ':user_id' => $userIds[0] ?? null,
-    ]);
-}
-
-// 7. Seed products table
+// 4. Seed products table
 $products = require DUMMIES_PATH . '/products.staticData.php';
 echo "Seeding products…\n";
 $stmt = $pdo->prepare("
@@ -159,7 +104,7 @@ foreach ($products as $p) {
     ]);
 }
 
-// 8. Seed orders table (no dummy data, just ensure table exists and is empty)
+// 5. Seed orders table (no dummy data, just ensure table exists and is empty)
 echo "Orders table seeded (no dummy orders added).\n";
 
 echo "✅ PostgreSQL seeding complete!\n";
