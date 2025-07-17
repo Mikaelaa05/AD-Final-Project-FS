@@ -80,24 +80,79 @@ input, select, textarea {
 }
 
 /* Sticky footer fix */
+/* Fix footer overflow and horizontal scroll */
 html, body {
     height: 100%;
     margin: 0;
     padding: 0;
+    overflow-x: hidden; /* Prevent horizontal scroll */
 }
 
 body {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+    /* Prevent scrolling past the footer */
+    overflow-x: hidden;
+    overflow-y: auto;
 }
 
+/* Remove flex properties from main for non-admin pages */
 main {
     flex: 1 0 auto;
-    padding-bottom: 5rem; /* Prevents content from being hidden under the footer */
+    display: block;
+    min-height: 0;
+    padding-bottom: 5rem;
+    width: 100%;
+    box-sizing: border-box;
 }
 
 footer {
     flex-shrink: 0;
+    width: 100%; /* Always take full width */
+    max-width: 100vw;
+    box-sizing: border-box;
+    overflow-x: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 3.5rem; /* Ensures footer is never tiny */
+}
+
+.card {
+    background: #181b2a;
+    border: 1px solid #0fffc3;
+    border-radius: 8px;
+    box-shadow: 0 0 16px #0fffc333;
+    padding: 1.5rem;
+    margin: 2rem auto;
+    max-width: 900px;
     width: 100%;
+    min-height: 0;
+    box-sizing: border-box;
+}
+
+/* Do NOT apply max-width or margin auto for .card in Admin page */
+.admin-dashboard .card {
+    max-width: none;
+    margin: 2rem 0;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Responsive adjustments for mobile */
+@media (max-width: 700px) {
+    .card {
+        margin: 1rem;
+        max-width: 100%;
+    }
+    main {
+        padding-bottom: 3rem;
+    }
+    /* Admin page: keep full width on mobile too */
+    .admin-dashboard .card {
+        margin: 1rem 0;
+        max-width: none;
+        width: 100%;
+    }
 }
