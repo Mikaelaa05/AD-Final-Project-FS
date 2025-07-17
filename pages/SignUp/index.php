@@ -26,8 +26,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $password = $_POST['password'] ?? '';
     $role = $_POST['role'] ?? 'user';
 
+    // Prevent users from signing up as admin (case-insensitive)
+    if (strtolower(trim($role)) === 'admin') {
+        $error = "You cannot sign up with the role 'admin'.";
+    }
     // Check if username already exists
-    if (findUserByUsername($pdo, $username)) {
+    elseif (findUserByUsername($pdo, $username)) {
         $error = "Username already taken.";
     } else {
         $stmt = $pdo->prepare("
